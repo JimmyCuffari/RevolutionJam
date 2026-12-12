@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dkvoskhqsukko"]
+
+[ext_resource type="Script" uid="uid://b0f1u12d2unvw" path="res://entity.gd" id="1_ql5c0"]
+[ext_resource type="Texture2D" uid="uid://damgktatsu3ps" path="res://Mellowbig.webp" id="2_ctcih"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmw1g"]
+radius = 25.317978
+
+[node name="Node2D" type="StaticBody2D" unique_id=1300224238 groups=["entity"]]
+script = ExtResource("1_ql5c0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1678570107]
+shape = SubResource("CircleShape2D_pmw1g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=528922347]
+position = Vector2(5, -12)
+scale = Vector2(0.2313433, 0.23134267)
+texture = ExtResource("2_ctcih")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1542452253]
+offset_left = -46.0
+offset_top = 32.0
+offset_right = 46.0
+offset_bottom = 38.0
+value = 100.0
+show_percentage = false
