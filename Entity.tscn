@@ -6,6 +6,16 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_pmw1g"]
 radius = 25.317978
 
+[sub_resource type="Gradient" id="Gradient_ctcih"]
+offsets = PackedFloat32Array(0.9939759, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.95686275, 0.95686275, 0.95686275, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pxjki"]
+gradient = SubResource("Gradient_ctcih")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, -0.22)
+
 [node name="Node2D" type="StaticBody2D" unique_id=1300224238 groups=["entity"]]
 script = ExtResource("1_ql5c0")
 
@@ -13,6 +23,7 @@ script = ExtResource("1_ql5c0")
 shape = SubResource("CircleShape2D_pmw1g")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=528922347]
+visible = false
 position = Vector2(5, -12)
 scale = Vector2(0.2313433, 0.23134267)
 texture = ExtResource("2_ctcih")
@@ -24,3 +35,17 @@ offset_right = 46.0
 offset_bottom = 38.0
 value = 100.0
 show_percentage = false
+
+[node name="body" type="Polygon2D" parent="." unique_id=1460443258]
+
+[node name="head" type="Polygon2D" parent="." unique_id=2051419014]
+
+[node name="leye" type="Sprite2D" parent="head" unique_id=146792766]
+position = Vector2(-13.000001, -2.999998)
+scale = Vector2(0.15625, 0.15625)
+texture = SubResource("GradientTexture2D_pxjki")
+
+[node name="reye" type="Sprite2D" parent="head" unique_id=1089603482]
+position = Vector2(13, -3)
+scale = Vector2(0.15625, 0.15625)
+texture = SubResource("GradientTexture2D_pxjki")

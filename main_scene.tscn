@@ -10,3 +10,15 @@ position = Vector2(250, 341)
 
 [node name="Node2D2" parent="." unique_id=936498864 instance=ExtResource("2_gyfs4")]
 position = Vector2(499, 221)
+
+[node name="Node2D3" parent="." unique_id=1300224238 instance=ExtResource("2_gyfs4")]
+position = Vector2(679, 379)
+
+[node name="Node2D4" parent="." unique_id=1130728683 instance=ExtResource("2_gyfs4")]
+position = Vector2(348, 458)
+
+[node name="Node2D5" parent="." unique_id=190124941 instance=ExtResource("2_gyfs4")]
+position = Vector2(813, 146)
+
+[node name="Node2D6" parent="." unique_id=1999333366 instance=ExtResource("2_gyfs4")]
+position = Vector2(175, 132)
