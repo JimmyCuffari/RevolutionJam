@@ -2,6 +2,14 @@ extends StaticBody2D
 
 var health = 100
 
+enum States{
+	IDLE,
+	#WALKING,
+	ATTACKING,
+	#SHOOTING
+}
+var doing_action = false
+var action = States.IDLE
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,17 +33,17 @@ func _ready() -> void:
 	Vector2(-hsidea, -hsidea),
 	])
 	$head.color = Color(randf(),randf(),randf())
-	var min = 15
-	var max = 40
-	var sidea = randf_range(min,max)
-	var sideb = randf_range(min,max)
-	var sidec = randf_range(min,max)
+	var bmin = 15
+	var bmax = 40
+	var sidea = randf_range(bmin,bmax)
+	var sideb = randf_range(bmin,bmax)
+	var sidec = randf_range(bmin,bmax)
 	$body.polygon = PackedVector2Array([
-	Vector2(0, -randf_range(min,max)-3),
+	Vector2(0, -randf_range(bmin,bmax)-3),
 	Vector2(sidea, -sidea),
 	Vector2(sidec+3, 0),
 	Vector2(sideb, sideb),
-	Vector2(0, randf_range(min,max)+3),
+	Vector2(0, randf_range(bmin,bmax)+3),
 	Vector2(-sideb, sideb),
 	Vector2(-sidec-3, 0),
 	Vector2(-sidea, -sidea),
@@ -51,12 +59,67 @@ func _ready() -> void:
 	$head/leye.position = Vector2(-ewidth/2,eheight)
 	$head/leye.texture.fill_to = Vector2(0.5,eyesize)
 	$head/reye.texture.fill_to = Vector2(0.5,eyesize)
+	var head_range = randf_range(-10,10)
+	var head_duration = randf_range(0.5,4)
+	var body_range = randf_range(-10,10)
+	var body_duration = randf_range(0.5,8)
+	
+	var headtween = create_tween().set_loops()
+	headtween.tween_property($head, "position:y", -head_range, head_duration)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
+	headtween.tween_property($head, "position:y", 0.0, head_duration)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
+	var bodytween = create_tween().set_loops()
+	bodytween.tween_property($body, "position:y", -body_range, body_duration)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
+	bodytween.tween_property($body, "position:y", 0.0, body_duration)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	$ProgressBar.value = health
+	
 	if health <= 0:
 		queue_free()
+	
+	if !doing_action:
+		action = States.values().pick_random()
+		
+		match(action):
+			States.IDLE:
+				idle()
+			States.ATTACKING:
+				attack()
+		
+		doing_action = true
 	pass
+
+func idle():
+	var distance = randf_range(0,50)
+	var dir := Vector2.from_angle(randf_range(0.0, TAU))
+	var target_position = global_position + (dir.normalized() * distance)
+	var tween = create_tween()
+	tween.tween_property(self, "global_position", target_position, randf_range(2,7))\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
+	await tween.finished
+	doing_action = false
+
+
+func attack():
+	
+	var distance = randf_range(70,200)
+	var dir := Vector2.from_angle(randf_range(0.0, TAU))
+	var target_position = global_position + (dir.normalized() * distance)
+	var tween = create_tween()
+	tween.tween_property(self, "global_position", target_position, 1)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
+	await tween.finished
+	doing_action = false

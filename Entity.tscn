@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://dkvoskhqsukko"]
 
 [ext_resource type="Script" uid="uid://b0f1u12d2unvw" path="res://entity.gd" id="1_ql5c0"]
-[ext_resource type="Texture2D" uid="uid://damgktatsu3ps" path="res://Mellowbig.webp" id="2_ctcih"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_pmw1g"]
-radius = 25.317978
+[ext_resource type="Texture2D" path="res://Mellowbig.webp" id="2_ctcih"]
 
 [sub_resource type="Gradient" id="Gradient_ctcih"]
 offsets = PackedFloat32Array(0.9939759, 1)
@@ -16,11 +13,11 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, -0.22)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmw1g"]
+radius = 25.317978
+
 [node name="Node2D" type="StaticBody2D" unique_id=1300224238 groups=["entity"]]
 script = ExtResource("1_ql5c0")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1678570107]
-shape = SubResource("CircleShape2D_pmw1g")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=528922347]
 visible = false
@@ -49,3 +46,6 @@ texture = SubResource("GradientTexture2D_pxjki")
 position = Vector2(13, -3)
 scale = Vector2(0.15625, 0.15625)
 texture = SubResource("GradientTexture2D_pxjki")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1678570107]
+shape = SubResource("CircleShape2D_pmw1g")

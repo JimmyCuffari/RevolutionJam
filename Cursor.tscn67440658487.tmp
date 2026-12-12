@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dfjfkohmk7nb1"]
+
+[ext_resource type="Script" uid="uid://epmvh2lmvm1n" path="res://cursor.gd" id="1_ux3mw"]
+[ext_resource type="Script" uid="uid://besa4ts76dp67" path="res://linedrawlogic.gd" id="2_e3af5"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_e3af5"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_pxjki"]
+
+[node name="Node2D" type="Node2D" unique_id=1942251460]
+script = ExtResource("1_ux3mw")
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=308349488]
+position = Vector2(0, -19)
+scale = Vector2(36.25, 37.25)
+texture = SubResource("PlaceholderTexture2D_e3af5")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=760195803]
+points = PackedVector2Array(78, 9)
+default_color = Color(0.63562137, 0.73876196, 0.9734543, 1)
+script = ExtResource("2_e3af5")
+
+[node name="start" type="Sprite2D" parent="." unique_id=293021229]
+position = Vector2(-32, 8)
+scale = Vector2(36.25, 37.25)
+texture = SubResource("PlaceholderTexture2D_pxjki")
+
+[node name="raycasts" type="Node2D" parent="." unique_id=1856778631]
