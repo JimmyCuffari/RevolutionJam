@@ -22,3 +22,10 @@ position = Vector2(813, 146)
 
 [node name="Node2D6" parent="." unique_id=1999333366 instance=ExtResource("2_gyfs4")]
 position = Vector2(175, 132)
+
+[node name="Button" type="Button" parent="." unique_id=1010238548]
+offset_left = 1034.0
+offset_top = 14.0
+offset_right = 1135.0
+offset_bottom = 77.0
+text = "Farm"

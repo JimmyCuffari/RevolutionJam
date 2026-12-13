@@ -10,6 +10,7 @@ enum States{
 }
 var doing_action = false
 var action = States.IDLE
+var in_collection = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -86,9 +87,13 @@ func _process(delta: float) -> void:
 	$ProgressBar.value = health
 	
 	if health <= 0:
+		var dupe = self.duplicate()
+		dupe.in_collection = true
+		GameManager.collection.append(dupe)
 		queue_free()
+		
 	
-	if !doing_action:
+	if !doing_action and !in_collection:
 		action = States.values().pick_random()
 		
 		match(action):
@@ -104,6 +109,9 @@ func idle():
 	var distance = randf_range(0,50)
 	var dir := Vector2.from_angle(randf_range(0.0, TAU))
 	var target_position = global_position + (dir.normalized() * distance)
+	while !get_viewport_rect().has_point(get_viewport().get_canvas_transform() * target_position):
+		dir = Vector2.from_angle(randf_range(0.0, TAU))
+		target_position = global_position + (dir.normalized() * distance)
 	var tween = create_tween()
 	tween.tween_property(self, "global_position", target_position, randf_range(2,7))\
 		.set_trans(Tween.TRANS_SINE)\
@@ -113,10 +121,12 @@ func idle():
 
 
 func attack():
-	
 	var distance = randf_range(70,200)
 	var dir := Vector2.from_angle(randf_range(0.0, TAU))
 	var target_position = global_position + (dir.normalized() * distance)
+	while !get_viewport_rect().has_point(get_viewport().get_canvas_transform() * target_position):
+		dir = Vector2.from_angle(randf_range(0.0, TAU))
+		target_position = global_position + (dir.normalized() * distance)
 	var tween = create_tween()
 	tween.tween_property(self, "global_position", target_position, 1)\
 		.set_trans(Tween.TRANS_SINE)\
