@@ -4,3 +4,12 @@
 
 [node name="Node2D" type="Node2D" unique_id=1171360024]
 script = ExtResource("1_ju177")
+
+[node name="Button" type="Button" parent="." unique_id=1024659563]
+offset_left = 1034.0
+offset_top = 14.0
+offset_right = 1135.0
+offset_bottom = 77.0
+text = "Main"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,5 +1,12 @@
 extends Node2D
 
+var main_scene = preload("res://main_scene.tscn")
+var farm_scene = preload("res://farm.tscn")
+
+enum locations {
+	MAIN,
+	FARM
+}
 
 var collection = []
 
@@ -12,3 +19,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	print(collection)
 	pass
+
+func get_location(loc):
+	match loc:
+		locations.MAIN:
+			return main_scene
+		locations.FARM:
+			return farm_scene
